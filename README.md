@@ -9,7 +9,7 @@ directory is a stow package mirroring `$HOME`; `.stowrc` targets `~`, so the rep
 git clone https://github.com/julianmenav/dotfiles ~/Projects/dotfiles && cd ~/Projects/dotfiles
 sudo pacman -S --needed $(grep -v '^#' packages/pacman.txt)
 paru -S --needed $(sed 's/#.*//' packages/aur.txt)
-stow hyprland hyprlock hypridle hyprpaper waybar rofi dunst kitty gtk qt starship nvim zsh backgrounds
+stow hyprland hyprlock hypridle hyprpaper waybar rofi dunst kitty gtk qt starship nvim zsh backgrounds gnupg
 stow host-home   # or host-work
 chsh -s /usr/bin/zsh
 ```
@@ -22,7 +22,7 @@ Hyprland session.
 ```sh
 git pull
 sudo pacman -S --needed $(grep -v '^#' packages/pacman.txt)      # anything new
-stow -R hyprland hyprlock hypridle hyprpaper waybar rofi dunst kitty gtk qt starship nvim zsh backgrounds host-home
+stow -R hyprland hyprlock hypridle hyprpaper waybar rofi dunst kitty gtk qt starship nvim zsh backgrounds gnupg host-home
 find ~ ~/.config -maxdepth 2 -xtype l -delete                     # links to packages that no longer exist
 hyprctl reload
 ```
@@ -31,10 +31,11 @@ hyprctl reload
 
 | Package | What |
 |---|---|
-| `hyprland` | compositor config: binds, rules, look; loads `~/.config/hypr/local.lua` last |
+| `hyprland` | compositor config: binds, rules, look; loads `~/.config/hypr/local.lua` last; `hyprland-mimeapps.list` picks default apps (PDFs open in Chrome) |
 | `hyprlock`, `hypridle`, `hyprpaper` | lock screen, idle, wallpaper (+ `Super+Shift+W` cycle script) |
 | `waybar`, `rofi`, `dunst` | bar, launcher, notifications |
 | `kitty`, `starship`, `zsh`, `nvim` | terminal and shell |
+| `gnupg` | gpg-agent: passphrase cached 2 h, never saved in GNOME Keyring |
 | `gtk`, `qt` | GTK settings, qt6ct/qt5ct with a matching palette |
 | `backgrounds` | wallpapers, linked to `~/.config/backgrounds` |
 | `host-home`, `host-work` | per-machine: monitors, GPU env, machine-only binds, `~/.zshrc.local` |

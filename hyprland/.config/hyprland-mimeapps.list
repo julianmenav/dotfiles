@@ -1,0 +1,5 @@
+# Default apps for the Hyprland session. Read before ~/.config/mimeapps.list
+# by xdg-open, GLib and KDE, and never rewritten by Chrome (which rewrites
+# mimeapps.list on every launch, replacing a stow symlink with a plain file).
+[Default Applications]
+application/pdf=google-chrome.desktop
