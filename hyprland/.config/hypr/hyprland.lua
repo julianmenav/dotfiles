@@ -152,6 +152,10 @@ hl.config({
         force_default_wallpaper  = 0,    -- no anime mascot on the fallback background
         disable_hyprland_logo    = true, -- no Hyprland logo on the fallback background
         disable_splash_rendering = true, -- no joke line ("Designed in California...") at the bottom
+        -- 2 = persistent: every window of a launched app goes to the workspace it was
+        -- launched from, not just the first one (splash/updater windows used to eat
+        -- the single-shot token, so the real window landed on the focused monitor).
+        initial_workspace_tracking = 2,
     },
 
     ecosystem = {
